@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timecraft | Luxury Watches</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#000;--black-light:#0A0A0A;--black-soft:#111;--black-gray:#161616;--rose-gold:#C9A96E;--rose-gold-light:#D4B896;--rose-gold-dark:#A88B5E;--white:#FFF;--gray:#888;--gray-dark:#444;--gray-light:#CCC;--error:#c96e6e;--success:#6ec98a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* NAV */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:20px 60px;background:transparent;transition:background .4s,backdrop-filter .4s,padding .4s}
+.navbar.scrolled{background:rgba(0,0,0,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:16px 60px;border-bottom:1px solid rgba(201,169,110,.08)}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;cursor:pointer}
+.logo-icon{width:44px;height:44px;border:2px solid var(--rose-gold);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
+.logo-icon::before{content:'';position:absolute;width:2px;height:16px;background:var(--rose-gold);top:7px}
+.logo-icon::after{content:'';position:absolute;width:10px;height:10px;border:2px solid var(--rose-gold);border-radius:50%;bottom:7px}
+.logo-text{display:flex;flex-direction:column}
+.logo-text .brand{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;letter-spacing:3px;color:var(--white);line-height:1}
+.logo-text .tagline{font-size:8px;letter-spacing:4px;color:var(--rose-gold);text-transform:uppercase;margin-top:2px;font-weight:500}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{color:var(--white);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;position:relative;padding-bottom:8px;transition:color .35s;cursor:pointer}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--rose-gold);transition:width .35s cubic-bezier(.4,0,.2,1)}
+.nav-links a:hover,.nav-links a.active{color:var(--rose-gold)}
+.nav-links a.active::after,.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:24px}
+.nav-icon{background:none;border:none;color:var(--white);cursor:pointer;position:relative;transition:color .3s;padding:4px}
+.nav-icon:hover{color:var(--rose-gold)}
+.nav-icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cart-count{position:absolute;top:-6px;right:-8px;font-size:10px;font-weight:600;color:var(--white)}
+.mobile-menu-btn{display:none;background:none;border:none;color:var(--white);cursor:pointer;padding:4px}
+.mobile-menu-btn svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2}
+
+/* PAGE SYSTEM */
+.page{display:none;min-height:100vh;padding-top:80px}
+.page.active{display:block}
+
+/* PAGE 1: HOME */
+.home-hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+.home-hero-bg{position:absolute;top:0;left:0;width:100%;height:100%;background:url('image.png') center center/cover no-repeat;z-index:0}
+.home-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.5) 50%,rgba(0,0,0,.3) 100%)}
+.home-hero-content{position:relative;z-index:2;padding:80px 60px;max-width:700px}
+.home-hero-label{font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--rose-gold);margin-bottom:24px;display:flex;align-items:center;gap:16px}
+.home-hero-label::before{content:'';width:40px;height:1px;background:var(--rose-gold);opacity:.5}
+.home-hero-title{font-family:'Playfair Display',serif;font-size:72px;font-weight:400;line-height:1.1;margin-bottom:28px;color:var(--white)}
+.home-hero-title .highlight{color:var(--rose-gold);font-style:italic}
+.home-hero-subtitle{font-size:18px;line-height:1.8;color:rgba(255,255,255,.7);margin-bottom:48px;font-weight:300;max-width:480px}
+.home-hero-buttons{display:flex;align-items:center;gap:32px}
+.btn-primary{background:linear-gradient(135deg,var(--rose-gold-dark) 0%,var(--rose-gold) 50%,var(--rose-gold-dark) 100%);color:var(--white);border:none;padding:18px 40px;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;border-radius:50px;cursor:pointer;transition:all .4s;position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(201,169,110,.2);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.btn-primary::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:left .5s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,169,110,.35)}
+.btn-primary:hover::before{left:100%}
+.btn-video{display:flex;align-items:center;gap:14px;background:none;border:none;color:var(--white);cursor:pointer;font-size:14px;font-weight:500;letter-spacing:2px;text-transform:uppercase;transition:color .3s;text-decoration:none}
+.btn-video:hover{color:var(--rose-gold)}
+.play-icon{width:48px;height:48px;border:1.5px solid rgba(255,255,255,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.btn-video:hover .play-icon{border-color:var(--rose-gold);background:rgba(201,169,110,.1)}
+.play-icon svg{width:14px;height:14px;fill:currentColor;margin-left:2px}
+
+.features-bar{position:absolute;bottom:0;left:0;right:0;background:rgba(10,10,10,.6);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.05);padding:32px 60px;display:flex;justify-content:space-around;align-items:center;z-index:3}
+.feature-item{display:flex;align-items:center;gap:16px;padding:0 24px;position:relative}
+.feature-item:not(:last-child)::after{content:'';position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:1px;height:40px;background:rgba(255,255,255,.1)}
+.feature-icon{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--rose-gold)}
+.feature-icon svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.5}
+.feature-text h4{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;color:var(--white)}
+.feature-text p{font-size:13px;color:var(--gray);font-weight:300}
+
+/* PAGE 2: COLLECTION with video */
+.collection-hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+.collection-video-bg{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0}
+.collection-video-bg video{width:100%;height:100%;object-fit:cover}
+.collection-video-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.4) 50%,rgba(0,0,0,.2) 100%)}
+.collection-hero-content{position:relative;z-index:2;padding:80px 60px;max-width:700px}
+.collection-hero-label{font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--rose-gold);margin-bottom:24px;display:flex;align-items:center;gap:16px}
+.collection-hero-label::before{content:'';width:40px;height:1px;background:var(--rose-gold);opacity:.5}
+.collection-hero-title{font-family:'Playfair Display',serif;font-size:64px;font-weight:400;line-height:1.1;margin-bottom:24px;color:var(--white)}
+.collection-hero-title .highlight{color:var(--rose-gold);font-style:italic}
+.collection-hero-subtitle{font-size:18px;line-height:1.8;color:rgba(255,255,255,.7);margin-bottom:48px;font-weight:300;max-width:480px}
+
+/* NEW PREMIUM COLLECTION SHOWCASE */
+.collection-showcase{padding:120px 60px 100px;position:relative;background:var(--black)}
+.collection-showcase::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(201,169,110,.15),transparent)}
+.collection-showcase-header{text-align:center;margin-bottom:80px;max-width:700px;margin-left:auto;margin-right:auto}
+.collection-showcase-header .section-label{font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--rose-gold);margin-bottom:20px;display:block}
+.collection-showcase-header h2{font-family:'Playfair Display',serif;font-size:48px;font-weight:400;color:var(--white);margin-bottom:20px;line-height:1.2}
+.collection-showcase-header p{font-size:16px;color:var(--gray);font-weight:300;line-height:1.7}
+.collection-showcase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:1300px;margin:0 auto 100px}
+.watch-card{background:#000000;border:1px solid var(--rose-gold);border-radius:20px;overflow:hidden;position:relative;transition:transform 0.4s cubic-bezier(.4,0,.2,1),box-shadow 0.4s cubic-bezier(.4,0,.2,1);opacity:0;transform:translateY(40px);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 8px 32px rgba(0,0,0,.6),0 0 0 1px rgba(201,169,110,.1),inset 0 1px 0 rgba(255,255,255,.03)}
+.watch-card.visible{opacity:1;transform:translateY(0)}
+.watch-card:hover{transform:translateY(-10px);box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 40px rgba(201,169,110,.15),0 0 0 1px rgba(201,169,110,.25),inset 0 1px 0 rgba(255,255,255,.05)}
+.watch-card-banner{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;cursor:pointer;background:linear-gradient(135deg,#0a0a0a 0%,#1a1a1a 50%,#0d0d0d 100%)}
+.watch-card-banner img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s cubic-bezier(.4,0,.2,1)}
+.watch-card:hover .watch-card-banner img{transform:scale(1.05)}
+.watch-card-play-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(0,0,0,.5);opacity:0;transition:opacity 0.4s ease;pointer-events:none}
+.watch-card:hover .watch-card-play-overlay{opacity:1}
+.watch-card-play-overlay .play-icon{font-size:20px;color:var(--rose-gold);transition:transform 0.3s ease}
+.watch-card:hover .watch-card-play-overlay .play-icon{transform:scale(1.1)}
+.watch-card-play-overlay .play-text{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--rose-gold)}
+.watch-card-body{padding:28px 28px 32px}
+.watch-card-badge{display:inline-block;font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--rose-gold);border:1px solid rgba(201,169,110,.3);padding:6px 14px;border-radius:50px;margin-bottom:16px;transition:all 0.4s ease}
+.watch-card:hover .watch-card-badge{background:rgba(201,169,110,.1);border-color:rgba(201,169,110,.5);box-shadow:0 0 15px rgba(201,169,110,.1)}
+.watch-card-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:500;color:var(--white);margin-bottom:12px;line-height:1.3}
+.watch-card-desc{font-size:13px;line-height:1.7;color:var(--gray);font-weight:300;margin-bottom:20px}
+.watch-card-specs{list-style:none;padding:0;margin:0}
+.watch-card-specs li{font-size:12px;color:var(--gray-light);font-weight:400;letter-spacing:0.5px;padding:6px 0;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,.03);transition:color 0.3s ease}
+.watch-card-specs li:last-child{border-bottom:none}
+.watch-card-specs li span{color:var(--rose-gold);font-size:14px}
+.watch-card:hover .watch-card-specs li{color:var(--white)}
+.collection-cta{text-align:center;max-width:600px;margin:0 auto;padding:60px 0 20px}
+.collection-cta h3{font-family:'Playfair Display',serif;font-size:32px;font-weight:400;color:var(--white);margin-bottom:16px}
+.collection-cta p{font-size:15px;color:var(--gray);font-weight:300;line-height:1.7;margin-bottom:32px}
+
+/* Video Modal */
+.video-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.4s ease}
+.video-modal.active{opacity:1;pointer-events:auto}
+.video-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.video-modal-content{position:relative;z-index:2;width:90%;max-width:1100px;border-radius:16px;overflow:hidden;transform:scale(.95);transition:transform 0.4s cubic-bezier(.4,0,.2,1);box-shadow:0 40px 80px rgba(0,0,0,.8),0 0 0 1px rgba(201,169,110,.2)}
+.video-modal.active .video-modal-content{transform:scale(1)}
+.video-modal-content video{width:100%;height:auto;display:block;border-radius:16px}
+.video-modal-close{position:absolute;top:20px;right:20px;width:48px;height:48px;background:rgba(0,0,0,.7);border:1.5px solid var(--rose-gold);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s ease;z-index:10}
+.video-modal-close:hover{background:var(--rose-gold);transform:rotate(90deg)}
+.video-modal-close:hover svg{stroke:var(--black)}
+.video-modal-close svg{width:20px;height:20px;stroke:var(--rose-gold);fill:none;stroke-width:2;transition:stroke 0.3s ease}
+
+/* PAGE 3: HERITAGE */
+.heritage-hero-new{min-height:100vh;display:flex;position:relative;overflow:hidden;background:var(--black)}
+.heritage-hero-left{width:55%;position:relative;overflow:hidden}
+.heritage-hero-image-wrapper{width:100%;height:100%;position:relative}
+.heritage-hero-image-wrapper img{width:100%;height:100%;object-fit:cover;display:block}
+.heritage-hero-image-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.2) 50%,transparent 100%)}
+.heritage-hero-right{width:45%;display:flex;flex-direction:column;justify-content:center;padding:100px 60px 80px;position:relative;background:var(--black)}
+.heritage-hero-right::before{content:'';position:absolute;top:0;left:0;right:0;height:200px;background:linear-gradient(to bottom,rgba(0,0,0,.4),transparent);pointer-events:none}
+.heritage-hero-label{font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--rose-gold);margin-bottom:24px;display:flex;align-items:center;gap:16px;opacity:0;transform:translateY(20px);animation:fadeInUp .8s ease forwards}
+.heritage-hero-label::before{content:'';width:40px;height:1px;background:var(--rose-gold);opacity:.5}
+.heritage-hero-title{font-family:'Playfair Display',serif;font-size:56px;font-weight:400;line-height:1.15;margin-bottom:24px;color:var(--white);opacity:0;transform:translateY(20px);animation:fadeInUp .8s ease .15s forwards}
+.heritage-hero-title .highlight{color:var(--rose-gold);font-style:italic}
+.heritage-hero-subtitle{font-size:15px;line-height:1.8;color:var(--gray);margin-bottom:40px;font-weight:300;max-width:420px;opacity:0;transform:translateY(20px);animation:fadeInUp .8s ease .3s forwards}
+.heritage-hero-stats{display:flex;gap:40px;margin-bottom:40px;opacity:0;transform:translateY(20px);animation:fadeInUp .8s ease .45s forwards}
+.stat-item{display:flex;flex-direction:column;gap:6px}
+.stat-number{font-family:'Playfair Display',serif;font-size:32px;color:var(--rose-gold);line-height:1}
+.stat-label{font-size:11px;color:var(--gray);letter-spacing:2px;text-transform:uppercase}
+.heritage-hero-cta{display:inline-flex;align-items:center;gap:12px;background:transparent;border:1px solid var(--rose-gold);color:var(--rose-gold);padding:16px 36px;font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;transition:all .4s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;text-decoration:none;width:fit-content;opacity:0;transform:translateY(20px);animation:fadeInUp .8s ease .6s forwards}
+.heritage-hero-cta::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--rose-gold);transition:left .4s cubic-bezier(.4,0,.2,1);z-index:-1}
+.heritage-hero-cta:hover{color:var(--black)}
+.heritage-hero-cta:hover::before{left:0}
+.heritage-hero-cta svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .3s}
+.heritage-hero-cta:hover svg{transform:translateX(4px)}
+
+.craftsmanship-section{padding:120px 60px;position:relative;background:var(--black)}
+.craftsmanship-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(201,169,110,.15),transparent)}
+.craftsmanship-header{text-align:center;margin-bottom:80px;max-width:640px;margin-left:auto;margin-right:auto}
+.craftsmanship-header .section-label{font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--rose-gold);margin-bottom:20px;display:block}
+.craftsmanship-header h2{font-family:'Playfair Display',serif;font-size:48px;font-weight:400;color:var(--white);margin-bottom:16px;line-height:1.2}
+.craftsmanship-header h2 .highlight{color:var(--rose-gold);font-style:italic}
+.craftsmanship-header p{font-size:16px;color:var(--gray);font-weight:300;line-height:1.7}
+.craftsmanship-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:1200px;margin:0 auto}
+.craft-card{background:linear-gradient(145deg,var(--black-soft) 0%,var(--black-light) 100%);border:1px solid rgba(255,255,255,.04);border-radius:16px;padding:48px 36px;text-align:center;transition:all .4s cubic-bezier(.4,0,.2,1);opacity:0;transform:translateY(40px);position:relative;overflow:hidden}
+.craft-card.visible{opacity:1;transform:translateY(0)}
+.craft-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--rose-gold),transparent);opacity:0;transition:opacity .4s}
+.craft-card:hover{border-color:rgba(201,169,110,.15);transform:translateY(-8px);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 30px rgba(201,169,110,.05)}
+.craft-card:hover::before{opacity:.5}
+.craft-card-icon{width:56px;height:56px;margin:0 auto 24px;color:var(--rose-gold);display:flex;align-items:center;justify-content:center}
+.craft-card-icon svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.craft-card h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:500;color:var(--white);margin-bottom:14px}
+.craft-card p{font-size:13px;line-height:1.8;color:var(--gray);font-weight:300}
+
+.journey-section{padding:120px 60px;position:relative;background:var(--black-light)}
+.journey-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(201,169,110,.15),transparent)}
+.journey-header{text-align:center;margin-bottom:100px}
+.journey-header .section-label{font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--rose-gold);margin-bottom:20px;display:block}
+.journey-header h2{font-family:'Playfair Display',serif;font-size:48px;font-weight:400;color:var(--white);margin-bottom:16px;line-height:1.2}
+.journey-header h2 .highlight{color:var(--rose-gold);font-style:italic}
+.journey-timeline{max-width:1100px;margin:0 auto;position:relative}
+.journey-timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent 0%,rgba(201,169,110,.3) 10%,rgba(201,169,110,.3) 90%,transparent 100%);transform:translateX(-50%)}
+.journey-step{display:flex;align-items:center;margin-bottom:100px;position:relative;opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
+.journey-step.visible{opacity:1;transform:translateY(0)}
+.journey-step:nth-child(even){flex-direction:row-reverse}
+.journey-step:last-child{margin-bottom:0}
+.journey-step-number{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:'Playfair Display',serif;font-size:72px;font-weight:400;color:var(--rose-gold);opacity:.15;line-height:1;z-index:1}
+.journey-step-content{width:calc(50% - 60px);padding:0 40px;position:relative;z-index:2}
+.journey-step:nth-child(odd) .journey-step-content{text-align:right}
+.journey-step-content h3{font-family:'Playfair Display',serif;font-size:28px;font-weight:500;color:var(--white);margin-bottom:12px}
+.journey-step-content p{font-size:14px;line-height:1.8;color:var(--gray);font-weight:300}
+.journey-step-visual{width:calc(50% - 60px);display:flex;flex-direction:column;align-items:center;gap:20px}
+.journey-step:nth-child(odd) .journey-step-visual{justify-content:flex-start}
+.journey-step:nth-child(even) .journey-step-visual{justify-content:flex-end}
+.journey-step-image{display:flex;justify-content:center;align-items:center}
+.journey-step-image img{width:280px;height:280px;object-fit:cover;border-radius:50%;border:1px solid rgba(201,169,110,.2);transition:all .4s}
+.journey-step-image img:hover{border-color:rgba(201,169,110,.5);transform:scale(1.05);box-shadow:0 0 40px rgba(201,169,110,.1)}
+.journey-step-below{width:100%;max-width:320px}
+.journey-step-below img{width:100%;height:180px;object-fit:cover;border-radius:12px;border:1px solid rgba(201,169,110,.15);transition:all .4s}
+.journey-step-below img:hover{border-color:rgba(201,169,110,.4);transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+
+.master-section{padding:140px 60px;display:flex;align-items:center;justify-content:center;gap:80px;max-width:1200px;margin:0 auto;position:relative}
+.master-section::before{content:'';position:absolute;top:0;left:60px;right:60px;height:1px;background:linear-gradient(to right,transparent,rgba(201,169,110,.15),transparent)}
+.master-content{flex:1;max-width:520px}
+.master-quote-mark{font-family:'Playfair Display',serif;font-size:120px;color:var(--rose-gold);opacity:.2;line-height:1;margin-bottom:-40px}
+.master-quote{font-family:'Playfair Display',serif;font-size:24px;font-style:italic;color:var(--white);line-height:1.6;margin-bottom:32px;position:relative}
+.master-attribution{display:flex;flex-direction:column;gap:4px}
+.master-name{font-size:14px;font-weight:600;color:var(--rose-gold);letter-spacing:2px;text-transform:uppercase}
+.master-title{font-size:13px;color:var(--gray);font-weight:300}
+.master-visual{flex-shrink:0}
+.master-image-ring{width:360px;height:360px;border-radius:50%;border:1px solid rgba(201,169,110,.2);padding:20px;position:relative}
+.master-image-ring::before{content:'';position:absolute;inset:40px;border:1px solid rgba(201,169,110,.1);border-radius:50%}
+.master-image-ring img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+
+.materials-section{padding:120px 60px;position:relative;background:var(--black)}
+.materials-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(201,169,110,.15),transparent)}
+.materials-header{text-align:center;margin-bottom:80px}
+.materials-header .section-label{font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--rose-gold);margin-bottom:20px;display:block}
+.materials-header h2{font-family:'Playfair Display',serif;font-size:48px;font-weight:400;color:var(--white);margin-bottom:16px;line-height:1.2}
+.materials-header h2 .highlight{color:var(--rose-gold);font-style:italic}
+.materials-showcase{max-width:1000px;margin:0 auto 48px;position:relative;min-height:400px}
+.material-item{display:flex;align-items:center;gap:60px;opacity:0;pointer-events:none;position:absolute;top:0;left:0;right:0;transition:opacity .6s ease}
+.material-item.active{opacity:1;pointer-events:auto;position:relative}
+.material-visual{flex-shrink:0}
+.material-swatch{width:280px;height:280px;border-radius:50%;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.gold-swatch{background:linear-gradient(135deg,#C9A96E 0%,#D4B896 40%,#A88B5E 100%)}
+.gold-swatch::before{content:'';position:absolute;inset:20px;border:1px solid rgba(255,255,255,.2);border-radius:50%}
+.sapphire-swatch{background:linear-gradient(135deg,#1a2a3a 0%,#2a3a4a 40%,#0a1a2a 100%);border:1px solid rgba(100,150,200,.2)}
+.sapphire-swatch::before{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(150,200,255,.1) 0%,transparent 60%)}
+.leather-swatch{background:linear-gradient(135deg,#3a2a1a 0%,#4a3a2a 40%,#2a1a0a 100%)}
+.leather-swatch::before{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(0,0,0,.1) 10px,rgba(0,0,0,.1) 11px)}
+.material-info{flex:1}
+.material-info h3{font-family:'Playfair Display',serif;font-size:32px;font-weight:500;color:var(--white);margin-bottom:16px}
+.material-info p{font-size:15px;line-height:1.8;color:var(--gray);font-weight:300;margin-bottom:24px}
+.material-specs{list-style:none;padding:0}
+.material-specs li{font-size:13px;color:var(--gray-light);padding:8px 0;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.03)}
+.material-specs li:last-child{border-bottom:none}
+.material-specs li span{color:var(--rose-gold);font-size:14px}
+.material-tabs{display:flex;justify-content:center;gap:16px}
+.material-tab{background:transparent;border:1px solid rgba(255,255,255,.08);border-radius:50px;padding:12px 28px;color:var(--gray);font-family:'Inter',sans-serif;font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s ease}
+.material-tab:hover{border-color:var(--rose-gold);color:var(--rose-gold)}
+.material-tab.active{background:rgba(201,169,110,.1);border-color:var(--rose-gold);color:var(--rose-gold)}
+
+.heritage-cta-section{padding:120px 60px;text-align:center;position:relative;background:linear-gradient(180deg,var(--black-light) 0%,var(--black) 100%)}
+.heritage-cta-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(201,169,110,.15),transparent)}
+.heritage-cta-content{max-width:600px;margin:0 auto;position:relative;z-index:2}
+.heritage-cta-content h3{font-family:'Playfair Display',serif;font-size:36px;font-weight:400;color:var(--white);margin-bottom:16px}
+.heritage-cta-content p{font-size:15px;color:var(--gray);font-weight:300;line-height:1.8;margin-bottom:32px}
+
+/* PAGE 4: CONCIERGE */
+.concierge-hero{min-height:100vh;display:flex;position:relative;overflow:hidden;padding-top:80px}
+.concierge-hero-left{width:50%;display:flex;flex-direction:column;justify-content:center;padding:80px 60px;position:relative}
+.concierge-hero-label{font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--rose-gold);margin-bottom:24px;display:flex;align-items:center;gap:16px}
+.concierge-hero-label::before{content:'';width:40px;height:1px;background:var(--rose-gold);opacity:.5}
+.concierge-hero-title{font-family:'Playfair Display',serif;font-size:56px;font-weight:400;line-height:1.15;margin-bottom:24px;color:var(--white);position:relative}
+.concierge-hero-title .underline-accent{display:block;position:relative;width:fit-content}
+.concierge-hero-title .underline-accent::after{content:'';position:absolute;bottom:-4px;left:0;width:100%;height:2px;background:linear-gradient(to right,var(--rose-gold),transparent);opacity:.8}
+.concierge-hero-subtitle{font-size:16px;line-height:1.8;color:var(--gray);margin-bottom:40px;font-weight:300;max-width:440px}
+.concierge-hero-right{width:50%;position:relative;display:flex;align-items:center;justify-content:center;padding:40px}
+.concierge-image-box{width:100%;max-width:520px;aspect-ratio:4/5;background:linear-gradient(145deg,#0a0a0a 0%,#1a1a1a 30%,#0d0d0d 70%,#151515 100%);border:1px solid rgba(201,169,110,.15);border-radius:4px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.03)}
+.concierge-image-box::before{content:'';position:absolute;inset:20px;border:1px solid rgba(201,169,110,.08);border-radius:2px;pointer-events:none}
+.concierge-image-box::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:180px;height:180px;border:1px solid rgba(201,169,110,.12);border-radius:50%}
+.concierge-box-clasp{position:absolute;top:30px;left:50%;transform:translateX(-50%);width:60px;height:16px;background:linear-gradient(to bottom,var(--rose-gold-dark),var(--rose-gold));border-radius:2px;opacity:.6}
+.concierge-box-clasp::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:8px;height:8px;background:var(--black);border-radius:50%}
+.concierge-box-watch{position:relative;z-index:2;text-align:center}
+.concierge-box-watch .watch-face{width:140px;height:140px;border:2px solid rgba(201,169,110,.3);border-radius:50%;margin:0 auto 16px;position:relative;display:flex;align-items:center;justify-content:center}
+.concierge-box-watch .watch-face::before{content:'';position:absolute;width:4px;height:50px;background:linear-gradient(to bottom,var(--rose-gold),transparent);top:20px;transform-origin:bottom center;animation:tick 60s linear infinite}
+.concierge-box-watch .watch-face::after{content:'';position:absolute;width:3px;height:35px;background:linear-gradient(to bottom,var(--rose-gold),transparent);top:35px;transform-origin:bottom center;animation:tick 3600s linear infinite}
+@keyframes tick{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.concierge-box-watch .watch-face .center{width:6px;height:6px;background:var(--rose-gold);border-radius:50%;position:relative;z-index:2}
+.concierge-box-watch p{font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:var(--rose-gold);letter-spacing:3px;opacity:.6}
+
+.services-section{padding:100px 60px;position:relative}
+.services-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(201,169,110,.15),transparent)}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1200px;margin:0 auto}
+.service-card{background:linear-gradient(145deg,var(--black-soft) 0%,var(--black-light) 100%);border:1px solid rgba(255,255,255,.04);border-radius:4px;padding:40px 32px;transition:all .4s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;opacity:0;transform:translateY(30px)}
+.service-card.visible{opacity:1;transform:translateY(0)}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--rose-gold),transparent);opacity:0;transition:opacity .4s}
+.service-card:hover{border-color:rgba(201,169,110,.15);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.service-card:hover::before{opacity:.5}
+.service-icon{width:48px;height:48px;margin-bottom:24px;color:var(--rose-gold)}
+.service-icon svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.service-card h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:500;color:var(--white);margin-bottom:12px}
+.service-card p{font-size:13px;line-height:1.7;color:var(--gray);margin-bottom:24px;font-weight:300}
+.service-link{display:inline-flex;align-items:center;gap:8px;color:var(--rose-gold);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;transition:gap .3s;cursor:pointer;background:none;border:none;padding:0}
+.service-link:hover{gap:12px}
+.service-link svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+.service-expand{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1),padding .5s cubic-bezier(.4,0,.2,1),opacity .4s;opacity:0;padding-top:0}
+.service-expand.open{max-height:300px;opacity:1;padding-top:20px}
+.service-expand p{font-size:13px;line-height:1.8;color:var(--gray-light);margin:0}
+
+.auth-section{background:var(--black-light);padding:100px 60px;position:relative}
+.auth-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(201,169,110,.1),transparent)}
+.auth-container{max-width:1200px;margin:0 auto;display:flex;gap:80px;align-items:center}
+.auth-left{flex:1}
+.auth-left .section-label{font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--rose-gold);margin-bottom:20px;display:block}
+.auth-left h2{font-family:'Playfair Display',serif;font-size:40px;font-weight:400;color:var(--white);margin-bottom:20px;line-height:1.2}
+.auth-left p{font-size:15px;line-height:1.8;color:var(--gray);margin-bottom:32px;font-weight:300}
+.auth-form{display:flex;gap:12px;max-width:420px}
+.auth-input-wrapper{flex:1;position:relative}
+.auth-input{width:100%;background:var(--black);border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:16px 20px;color:var(--white);font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:all .3s}
+.auth-input::placeholder{color:var(--gray-dark)}
+.auth-input:focus{border-color:var(--rose-gold);box-shadow:0 0 0 3px rgba(201,169,110,.1)}
+.auth-input.error{border-color:var(--error);box-shadow:0 0 0 3px rgba(201,110,110,.1)}
+.auth-input.success{border-color:var(--success);box-shadow:0 0 0 3px rgba(110,201,138,.1)}
+.auth-btn{background:linear-gradient(135deg,var(--rose-gold-dark) 0%,var(--rose-gold) 100%);color:var(--black);border:none;padding:16px 28px;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;border-radius:4px;cursor:pointer;transition:all .3s;white-space:nowrap}
+.auth-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,169,110,.25)}
+.auth-btn:active{transform:translateY(0)}
+.auth-message{margin-top:12px;font-size:13px;min-height:20px;transition:all .3s}
+.auth-message.error{color:var(--error)}
+.auth-message.success{color:var(--success)}
+.auth-right{width:420px;flex-shrink:0}
+.auth-image{width:100%;aspect-ratio:1;background:linear-gradient(145deg,#0a0a0a 0%,#151515 50%,#0d0d0d 100%);border:1px solid rgba(201,169,110,.1);border-radius:4px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.auth-image::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 40% 40%,rgba(201,169,110,.06) 0%,transparent 60%)}
+.cert-badge{text-align:center;position:relative;z-index:2}
+.cert-badge .badge-ring{width:160px;height:160px;border:2px solid rgba(201,169,110,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;position:relative}
+.cert-badge .badge-ring::before{content:'';position:absolute;width:120px;height:120px;border:1px solid rgba(201,169,110,.15);border-radius:50%}
+.cert-badge .badge-ring svg{width:48px;height:48px;stroke:var(--rose-gold);fill:none;stroke-width:1}
+.cert-badge h4{font-family:'Playfair Display',serif;font-size:16px;color:var(--rose-gold);letter-spacing:2px;margin-bottom:4px}
+.cert-badge p{font-size:11px;color:var(--gray);letter-spacing:3px;text-transform:uppercase}
+
+.service-timeline-section{padding:100px 60px;position:relative}
+.service-timeline-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(201,169,110,.15),transparent)}
+.timeline-header{text-align:center;margin-bottom:80px}
+.timeline-header .section-label{font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--rose-gold);margin-bottom:20px;display:block}
+.timeline-header h2{font-family:'Playfair Display',serif;font-size:40px;font-weight:400;color:var(--white);margin-bottom:16px}
+.timeline-header p{font-size:15px;color:var(--gray);font-weight:300;max-width:500px;margin:0 auto;line-height:1.7}
+.service-timeline{max-width:1000px;margin:0 auto;position:relative}
+.service-timeline-track{position:absolute;top:40px;left:0;right:0;height:2px;background:linear-gradient(to right,var(--black-gray) 0%,var(--black-gray) var(--progress,0%),var(--rose-gold) var(--progress,0%),var(--rose-gold) 100%);z-index:1}
+.service-timeline-items{display:flex;justify-content:space-between;position:relative;z-index:2}
+.timeline-step{display:flex;flex-direction:column;align-items:center;text-align:center;width:18%;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+.timeline-step.visible{opacity:1;transform:translateY(0)}
+.step-dot{width:80px;height:80px;border-radius:50%;background:var(--black);border:2px solid var(--black-gray);display:flex;align-items:center;justify-content:center;margin-bottom:24px;position:relative;transition:all .5s cubic-bezier(.4,0,.2,1)}
+.step-dot.active{border-color:var(--rose-gold);box-shadow:0 0 30px rgba(201,169,110,.2)}
+.step-dot svg{width:28px;height:28px;stroke:var(--gray-dark);fill:none;stroke-width:1.5;transition:stroke .5s}
+.step-dot.active svg{stroke:var(--rose-gold)}
+.step-number{position:absolute;top:-8px;right:-8px;width:24px;height:24px;background:var(--black);border:1px solid var(--rose-gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--rose-gold)}
+.timeline-step h4{font-family:'Playfair Display',serif;font-size:16px;font-weight:500;color:var(--white);margin-bottom:8px}
+.timeline-step p{font-size:12px;line-height:1.6;color:var(--gray);font-weight:300}
+
+.restoration-section{padding:100px 60px;background:var(--black-light);position:relative}
+.restoration-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(201,169,110,.1),transparent)}
+.restoration-header{text-align:center;margin-bottom:60px}
+.restoration-header .section-label{font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--rose-gold);margin-bottom:20px;display:block}
+.restoration-header h2{font-family:'Playfair Display',serif;font-size:40px;font-weight:400;color:var(--white);margin-bottom:16px}
+.restoration-header p{font-size:15px;color:var(--gray);font-weight:300;max-width:500px;margin:0 auto;line-height:1.7}
+.restoration-gallery{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:60px}
+.before-after-container{position:relative;width:100%;max-width:800px;margin:0 auto;border-radius:4px;overflow:hidden;border:1px solid rgba(255,255,255,.05);opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.before-after-container.visible{opacity:1;transform:translateY(0)}
+.before-after-labels{display:flex;justify-content:space-between;padding:16px 24px;background:var(--black-soft)}
+.before-after-labels span{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:500}
+.before-after-labels .before-label{color:var(--gray)}
+.before-after-labels .after-label{color:var(--rose-gold)}
+.before-after-slider{position:relative;width:100%;height:400px;overflow:hidden;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.before-after-slider .img-layer{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.before-after-slider .img-before{background:linear-gradient(135deg,#1a1a1a 0%,#0d0d0d 100%);z-index:1;clip-path:inset(0 50% 0 0)}
+.before-after-slider .img-after{background:linear-gradient(135deg,#151515 0%,#0a0a0a 100%);z-index:0}
+.img-layer .placeholder-content{text-align:center;padding:40px}
+.img-layer .placeholder-content .watch-icon{width:100px;height:100px;border:2px solid;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.img-before .placeholder-content .watch-icon{border-color:rgba(136,136,136,.3)}
+.img-after .placeholder-content .watch-icon{border-color:rgba(201,169,110,.4)}
+.img-layer .placeholder-content .watch-icon svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:1}
+.img-before .placeholder-content .watch-icon svg{stroke:var(--gray-dark)}
+.img-after .placeholder-content .watch-icon svg{stroke:var(--rose-gold)}
+.img-layer .placeholder-content p{font-family:'Playfair Display',serif;font-size:14px;letter-spacing:2px}
+.img-before .placeholder-content p{color:var(--gray-dark)}
+.img-after .placeholder-content p{color:var(--rose-gold)}
+.slider-divider{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--rose-gold);z-index:3;cursor:ew-resize;transform:translateX(-50%);box-shadow:0 0 20px rgba(201,169,110,.3)}
+.slider-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;background:var(--black);border:2px solid var(--rose-gold);border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:4;cursor:ew-resize;box-shadow:0 0 20px rgba(201,169,110,.2)}
+.slider-handle svg{width:16px;height:16px;stroke:var(--rose-gold);fill:none;stroke-width:2}
+.restoration-caption{text-align:center;padding:20px;background:var(--black-soft)}
+.restoration-caption h4{font-family:'Playfair Display',serif;font-size:16px;color:var(--white);margin-bottom:4px}
+.restoration-caption p{font-size:12px;color:var(--gray)}
+
+.tradein-section{padding:100px 60px;position:relative}
+.tradein-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(201,169,110,.15),transparent)}
+.tradein-container{max-width:800px;margin:0 auto}
+.tradein-header{text-align:center;margin-bottom:60px}
+.tradein-header .section-label{font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--rose-gold);margin-bottom:20px;display:block}
+.tradein-header h2{font-family:'Playfair Display',serif;font-size:40px;font-weight:400;color:var(--white);margin-bottom:16px}
+.tradein-header p{font-size:15px;color:var(--gray);font-weight:300;max-width:500px;margin:0 auto;line-height:1.7}
+.tradein-form{background:linear-gradient(145deg,var(--black-soft) 0%,var(--black-light) 100%);border:1px solid rgba(255,255,255,.04);border-radius:4px;padding:48px}
+.tradein-form-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:32px}
+.tradein-field{position:relative}
+.tradein-field label{display:block;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:10px}
+.tradein-field select,.tradein-field input{width:100%;background:var(--black);border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:14px 16px;color:var(--white);font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:all .3s;cursor:pointer;appearance:none;-webkit-appearance:none}
+.tradein-field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+.tradein-field select:focus,.tradein-field input:focus{border-color:var(--rose-gold);box-shadow:0 0 0 3px rgba(201,169,110,.1)}
+.tradein-field select option{background:var(--black);color:var(--white)}
+.tradein-calculate-btn{width:100%;background:linear-gradient(135deg,var(--rose-gold-dark) 0%,var(--rose-gold) 100%);color:var(--black);border:none;padding:18px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;border-radius:4px;cursor:pointer;transition:all .3s;margin-bottom:32px}
+.tradein-calculate-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,169,110,.25)}
+.tradein-result{text-align:center;padding:32px;background:var(--black);border-radius:4px;border:1px solid rgba(201,169,110,.1);opacity:0;transform:translateY(10px);transition:all .5s;pointer-events:none}
+.tradein-result.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.tradein-result .result-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gray);margin-bottom:12px;display:block}
+.tradein-result .result-value{font-family:'Playfair Display',serif;font-size:48px;color:var(--rose-gold);line-height:1;margin-bottom:8px}
+.tradein-result .result-note{font-size:12px;color:var(--gray);font-weight:300}
+
+.faq-section{padding:100px 60px;background:var(--black-light);position:relative}
+.faq-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(201,169,110,.1),transparent)}
+.faq-container{max-width:800px;margin:0 auto}
+.faq-header{text-align:center;margin-bottom:60px}
+.faq-header .section-label{font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--rose-gold);margin-bottom:20px;display:block}
+.faq-header h2{font-family:'Playfair Display',serif;font-size:40px;font-weight:400;color:var(--white);margin-bottom:16px}
+.faq-header p{font-size:15px;color:var(--gray);font-weight:300;max-width:500px;margin:0 auto;line-height:1.7}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.05);opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
+.faq-item.visible{opacity:1;transform:translateY(0)}
+.faq-question{width:100%;background:none;border:none;padding:28px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;color:var(--white);text-align:left;font-family:'Inter',sans-serif;font-size:15px;font-weight:500;transition:color .3s}
+.faq-question:hover{color:var(--rose-gold)}
+.faq-icon{width:20px;height:20px;position:relative;flex-shrink:0;margin-left:20px}
+.faq-icon::before,.faq-icon::after{content:'';position:absolute;background:var(--rose-gold);transition:transform .3s}
+.faq-icon::before{width:12px;height:1.5px;top:50%;left:50%;transform:translate(-50%,-50%)}
+.faq-icon::after{width:1.5px;height:12px;top:50%;left:50%;transform:translate(-50%,-50%)}
+.faq-item.open .faq-icon::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1),padding .5s cubic-bezier(.4,0,.2,1),opacity .4s;opacity:0}
+.faq-item.open .faq-answer{max-height:300px;opacity:1;padding-bottom:28px}
+.faq-answer p{font-size:14px;line-height:1.8;color:var(--gray);font-weight:300;padding-right:40px}
+
+.cta-banner{padding:80px 60px;background:linear-gradient(135deg,var(--rose-gold-dark) 0%,var(--rose-gold) 50%,var(--rose-gold-light) 100%);text-align:center;position:relative;overflow:hidden}
+.cta-banner::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.1) 0%,transparent 60%);pointer-events:none}
+.cta-content{position:relative;z-index:2}
+.cta-content h3{font-family:'Playfair Display',serif;font-size:36px;color:var(--black);margin-bottom:12px;font-weight:500}
+.cta-content p{font-size:16px;color:rgba(0,0,0,.7);margin-bottom:32px;font-weight:400}
+.cta-btn{display:inline-flex;align-items:center;gap:10px;background:var(--black);color:var(--rose-gold);border:none;padding:18px 40px;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;border-radius:4px;cursor:pointer;transition:all .3s;text-decoration:none}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.cta-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+
+.footer{background:var(--black);padding:60px;position:relative}
+.footer::before{content:'';position:absolute;top:0;left:60px;right:60px;height:1px;background:linear-gradient(to right,transparent,var(--rose-gold),transparent);opacity:.4}
+.footer-content{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto}
+.footer-brand{display:flex;align-items:center;gap:12px}
+.footer-brand .footer-logo-icon{width:32px;height:32px;border:1.5px solid var(--rose-gold);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
+.footer-brand .footer-logo-icon::before{content:'';position:absolute;width:1.5px;height:12px;background:var(--rose-gold);top:5px}
+.footer-brand .footer-logo-icon::after{content:'';position:absolute;width:8px;height:8px;border:1.5px solid var(--rose-gold);border-radius:50%;bottom:5px}
+.footer-brand span{font-family:'Playfair Display',serif;font-size:16px;letter-spacing:2px;color:var(--white)}
+.footer-copyright{font-size:12px;color:var(--gray);letter-spacing:1px}
+.footer-social{display:flex;gap:20px}
+.footer-social a{color:var(--gray);transition:color .3s,transform .3s;display:flex;align-items:center;justify-content:center}
+.footer-social a:hover{color:var(--rose-gold);transform:translateY(-2px)}
+.footer-social svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ANIMATIONS */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+.hero{flex-direction:column}
+.hero-left,.hero-right{width:100%}
+.hero-right{padding:0 40px 60px}
+.hero-image-box{max-width:100%;aspect-ratio:16/10}
+.services-grid{grid-template-columns:repeat(2,1fr)}
+.auth-container{flex-direction:column;gap:60px}
+.auth-right{width:100%;max-width:420px;margin:0 auto}
+.service-timeline-track{display:none}
+.service-timeline-items{flex-direction:column;gap:40px}
+.timeline-step{width:100%;flex-direction:row;text-align:left;gap:24px}
+.step-dot{margin-bottom:0;flex-shrink:0}
+.tradein-form-row{grid-template-columns:1fr}
+.collection-showcase-grid{grid-template-columns:repeat(2,1fr)}
+.heritage-hero-new{flex-direction:column}
+.heritage-hero-left,.heritage-hero-right{width:100%}
+.heritage-hero-left{height:50vh;min-height:400px}
+.journey-timeline::before{left:30px}
+.journey-step,.journey-step:nth-child(even){flex-direction:column;align-items:flex-start;padding-left:70px}
+.journey-step-content,.journey-step:nth-child(odd) .journey-step-content{width:100%;text-align:left;padding:0;margin-bottom:24px}
+.journey-step-visual,.journey-step:nth-child(odd) .journey-step-visual,.journey-step:nth-child(even) .journey-step-visual{width:100%;justify-content:flex-start}
+.journey-step-number{left:30px;font-size:56px}
+.concierge-hero{flex-direction:column}
+.concierge-hero-left,.concierge-hero-right{width:100%}
+.concierge-hero-right{padding:0 40px 60px}
+.concierge-image-box{max-width:100%;aspect-ratio:16/10}
+.craftsmanship-grid{grid-template-columns:repeat(2,1fr)}
+.master-section{flex-direction:column;text-align:center;gap:60px}
+.master-quote-mark{text-align:left}
+.material-item,.material-item.active{flex-direction:column;text-align:center;position:relative}
+.material-swatch{width:220px;height:220px}
+}
+@media(max-width:768px){
+.navbar{padding:16px 24px}
+.navbar.scrolled{padding:12px 24px}
+.nav-links{display:none}
+.mobile-menu-btn{display:block}
+.home-hero-title{font-size:40px}
+.collection-hero-title{font-size:40px}
+.hero-left,.collection-hero-left{padding:60px 24px}
+.services-section,.auth-section,.service-timeline-section,.restoration-section,.tradein-section,.faq-section,.collection-showcase{padding:60px 24px}
+.services-grid{grid-template-columns:1fr}
+.collection-showcase-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto 60px}
+.auth-form{flex-direction:column}
+.before-after-slider{height:280px}
+.tradein-form{padding:32px 24px}
+.tradein-result .result-value{font-size:36px}
+.cta-banner{padding:60px 24px}
+.cta-content h3{font-size:28px}
+.footer{padding:40px 24px}
+.footer::before{left:24px;right:24px}
+.footer-content{flex-direction:column;gap:24px;text-align:center}
+.heritage-hero-right{padding:40px 24px}
+.heritage-hero-title{font-size:32px}
+.heritage-hero-stats{gap:24px}
+.stat-number{font-size:24px}
+.craftsmanship-section,.journey-section,.materials-section,.heritage-cta-section{padding:80px 24px}
+.craftsmanship-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}
+.craftsmanship-header h2,.journey-header h2,.materials-header h2{font-size:32px}
+.journey-step{padding-left:50px;margin-bottom:60px}
+.journey-timeline::before{left:20px}
+.journey-step-number{left:20px;font-size:48px}
+.journey-step-image img{width:200px;height:200px}
+.master-section{padding:80px 24px}
+.master-quote{font-size:20px}
+.master-image-ring{width:260px;height:260px}
+.material-swatch{width:180px;height:180px}
+.material-info h3{font-size:24px}
+.heritage-cta-content h3{font-size:28px}
+.collection-showcase{padding:80px 24px 60px}
+.collection-showcase-header h2{font-size:32px}
+.collection-showcase-header{margin-bottom:60px}
+.watch-card-title{font-size:20px}
+.collection-cta h3{font-size:26px}
+.video-modal-content{width:95%;border-radius:12px}
+.video-modal-content video{border-radius:12px}
+.features-bar{flex-direction:column;gap:24px;padding:24px}
+.feature-item:not(:last-child)::after{display:none}
+}
+
+/* TOUR BOOKING MODAL */
+.tour-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.4s ease}
+.tour-modal.active{opacity:1;pointer-events:auto}
+.tour-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.tour-modal-content{position:relative;z-index:2;width:90%;max-width:520px;background:linear-gradient(145deg,var(--black-soft) 0%,var(--black-light) 100%);border:1px solid rgba(201,169,110,.15);border-radius:16px;padding:48px;transform:scale(.95);transition:transform 0.4s cubic-bezier(.4,0,.2,1);box-shadow:0 40px 80px rgba(0,0,0,.8)}
+.tour-modal.active .tour-modal-content{transform:scale(1)}
+.tour-modal-close{position:absolute;top:20px;right:20px;width:40px;height:40px;background:transparent;border:1.5px solid rgba(201,169,110,.3);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s ease}
+.tour-modal-close:hover{background:var(--rose-gold);border-color:var(--rose-gold);transform:rotate(90deg)}
+.tour-modal-close:hover svg{stroke:var(--black)}
+.tour-modal-close svg{width:18px;height:18px;stroke:var(--rose-gold);fill:none;stroke-width:2;transition:stroke 0.3s ease}
+.tour-modal-header{text-align:center;margin-bottom:36px}
+.tour-modal-header .section-label{font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--rose-gold);margin-bottom:16px;display:block}
+.tour-modal-header h3{font-family:'Playfair Display',serif;font-size:28px;font-weight:400;color:var(--white);margin-bottom:8px}
+.tour-modal-header p{font-size:14px;color:var(--gray);font-weight:300}
+.tour-form{display:flex;flex-direction:column;gap:20px}
+.tour-field{position:relative}
+.tour-field label{display:block;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:8px}
+.tour-field input,.tour-field select,.tour-field textarea{width:100%;background:var(--black);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:14px 16px;color:var(--white);font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:all .3s}
+.tour-field input::placeholder,.tour-field textarea::placeholder{color:var(--gray-dark)}
+.tour-field input:focus,.tour-field select:focus,.tour-field textarea:focus{border-color:var(--rose-gold);box-shadow:0 0 0 3px rgba(201,169,110,.1)}
+.tour-field select{cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+.tour-field select option{background:var(--black);color:var(--white)}
+.tour-field textarea{min-height:100px;resize:vertical}
+.tour-form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tour-submit-btn{width:100%;background:linear-gradient(135deg,var(--rose-gold-dark) 0%,var(--rose-gold) 100%);color:var(--black);border:none;padding:16px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;border-radius:8px;cursor:pointer;transition:all .3s;margin-top:8px}
+.tour-submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,169,110,.25)}
+.tour-submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.tour-message{margin-top:16px;text-align:center;font-size:14px;min-height:20px;transition:all .3s}
+.tour-message.success{color:var(--success)}
+.tour-message.error{color:var(--error)}
+
+.tour-phone-row{display:flex;gap:12px}
+.tour-country-code{flex-shrink:0;width:140px;background:var(--black);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:14px 16px;color:var(--white);font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:all .3s;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:32px}
+.tour-country-code:focus{border-color:var(--rose-gold);box-shadow:0 0 0 3px rgba(201,169,110,.1)}
+.tour-country-code option{background:var(--black);color:var(--white)}
+#tourPhone{flex:1}
+@media(max-width:768px){
+.tour-modal-content{padding:32px 24px}
+.tour-form-row{grid-template-columns:1fr}
+.tour-modal-header h3{font-size:24px}
+}
+
+
+@media(max-width:768px){
+.loading-logo-icon{width:48px;height:48px}
+.loading-logo-icon::before{height:18px;top:8px}
+.loading-logo-icon::after{width:10px;height:10px;bottom:8px}
+.loading-logo-text{font-size:24px;letter-spacing:6px}
+.loading-progress-bar{width:140px}
+}
+</style>
+<base target="_blank">
+<base target="_blank">
+<base target="_blank">
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div class="loading-screen" id="loadingScreen">
+<div class="loading-screen-content">
+<div class="loading-logo">
+<div class="loading-logo-icon"></div>
+<div class="loading-logo-text">TIMECRAFT</div>
+<div class="loading-logo-tagline">Luxury Watches</div>
+</div>
+<div class="loading-line"></div>
+<div class="loading-year">Est. 1897</div>
+</div>
+<div class="loading-progress">
+<div class="loading-progress-bar"><div class="loading-progress-fill" id="loadingProgressFill"></div></div>
+<span class="loading-progress-text" id="loadingProgressText">0%</span>
+</div>
+</div>
+
+
+<!-- NAVIGATION -->
+<nav class="navbar" id="navbar">
+<a href="#" class="logo" onclick="event.preventDefault();goToPage('home')">
+<div class="logo-icon"></div>
+<div class="logo-text">
+<span class="brand">TIMECRAFT</span>
+<span class="tagline">LUXURY WATCHES</span>
+</div>
+</a>
+<ul class="nav-links">
+<li><a onclick="goToPage('home')" id="nav-home">Home</a></li>
+<li><a onclick="goToPage('collection')" id="nav-collection">Collection</a></li>
+<li><a onclick="goToPage('heritage')" id="nav-heritage">Heritage</a></li>
+
+</ul>
+<div class="nav-actions">
+<button class="nav-icon" aria-label="Search">
+<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+</button>
+<button class="nav-icon" aria-label="Account">
+<svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+</button>
+<button class="nav-icon" aria-label="Cart">
+<svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+<span class="cart-count">0</span>
+</button>
+<button class="mobile-menu-btn" aria-label="Menu" onclick="toggleMobileMenu()">
+<svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+</div>
+</nav>
+
+<!-- PAGE 1: HOME -->
+<div class="page active" id="page-home">
+<section class="home-hero" id="home-hero">
+<div class="home-hero-bg"></div>
+<div class="home-hero-content">
+<span class="home-hero-label">Precision. Elegance. Legacy.</span>
+<h1 class="home-hero-title">Crafted for<br><span class="highlight">Timeless Moments</span></h1>
+<p class="home-hero-subtitle">Discover luxury timepieces engineered with precision, designed for those who value sophistication and built to stand the test of time.</p>
+<div class="home-hero-buttons">
+<a href="#" class="btn-primary" onclick="event.preventDefault();goToPage('collection')">Explore Collection</a>
+<a href="#" class="btn-video" onclick="event.preventDefault();goToPage('collection')">
+<span class="play-icon"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
+Watch Video
+</a>
+</div>
+</div>
+<div class="features-bar">
+<div class="feature-item">
+<div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+<div class="feature-text"><h4>2 Year Warranty</h4><p>Worldwide Coverage</p></div>
+</div>
+<div class="feature-item">
+<div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></div>
+<div class="feature-text"><h4>Premium Quality</h4><p>Finest Materials</p></div>
+</div>
+<div class="feature-item">
+<div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+<div class="feature-text"><h4>Free Shipping</h4><p>On All Orders</p></div>
+</div>
+<div class="feature-item">
+<div class="feature-icon"><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></div>
+<div class="feature-text"><h4>Easy Returns</h4><p>30-Day Returns</p></div>
+</div>
+</div>
+</section>
+
+
+</div>
+
+<!-- PAGE 2: COLLECTION -->
+<div class="page" id="page-collection">
+<section class="collection-hero" id="collection-hero">
+<div class="collection-video-bg">
+<video autoplay muted loop playsinline><source src="rolex.mp4" type="video/mp4"></video>
+</div>
+<div class="collection-hero-content">
+<span class="collection-hero-label">The Collection</span>
+<h1 class="collection-hero-title">Masterpieces of<br><span class="highlight">Horological Art</span></h1>
+<p class="collection-hero-subtitle">Each Timecraft timepiece represents the pinnacle of Swiss watchmaking, combining centuries of tradition with modern innovation.</p>
+<div class="home-hero-buttons">
+<a href="#" class="btn-primary" onclick="event.preventDefault();document.getElementById('collection-grid').scrollIntoView({behavior:'smooth'})">View All Watches</a>
+</div>
+</div>
+</section>
+
+<section class="collection-showcase" id="collection-grid">
+<div class="collection-showcase-header">
+<span class="section-label">TIMECRAFT COLLECTION</span>
+<h2>Three Icons.<br>Three Masterpieces.</h2>
+<p>Discover an exclusive selection of engineering legends, each representing a different philosophy of luxury watchmaking.</p>
+</div>
+
+<div class="collection-showcase-grid">
+<!-- Card 1: Hybris -->
+<div class="watch-card" data-delay="0">
+<div class="watch-card-banner" data-video="Hybris.mp4" onclick="openVideoModal('Hybris.mp4')">
+<img src="Hybris.png" alt="Hybris Mechanica Grande Sonnerie" loading="lazy">
+<div class="watch-card-play-overlay">
+<span class="play-icon">&#9654;</span>
+<span class="play-text">Play Film</span>
+</div>
+</div>
+<div class="watch-card-body">
+<div class="watch-card-badge">Haute Horlogerie</div>
+<h3 class="watch-card-title">Hybris Mechanica Grande Sonnerie</h3>
+<p class="watch-card-desc">A masterpiece of traditional Swiss craftsmanship featuring one of the world's most sophisticated mechanical movements.</p>
+<ul class="watch-card-specs">
+<li><span>&#8226;</span> Grande Sonnerie</li>
+<li><span>&#8226;</span> Minute Repeater</li>
+<li><span>&#8226;</span> Mechanical Movement</li>
+<li><span>&#8226;</span> Rose Gold Case</li>
+</ul>
+</div>
+</div>
+
+<!-- Card 2: Defy -->
+<div class="watch-card" data-delay="150">
+<div class="watch-card-banner" data-video="Defy.mp4" onclick="openVideoModal('Defy.mp4')">
+<img src="Defy.png" alt="Zenith Defy Skyline Tourbillon" loading="lazy">
+<div class="watch-card-play-overlay">
+<span class="play-icon">&#9654;</span>
+<span class="play-text">Play Film</span>
+</div>
+</div>
+<div class="watch-card-body">
+<div class="watch-card-badge">Modern Engineering</div>
+<h3 class="watch-card-title">Zenith Defy Skyline Tourbillon</h3>
+<p class="watch-card-desc">An architectural timepiece combining futuristic design with the mesmerizing precision of a flying tourbillon.</p>
+<ul class="watch-card-specs">
+<li><span>&#8226;</span> Tourbillon</li>
+<li><span>&#8226;</span> Automatic</li>
+<li><span>&#8226;</span> Integrated Bracelet</li>
+<li><span>&#8226;</span> Titanium Inspired Design</li>
+</ul>
+</div>
+</div>
+
+<!-- Card 3: Hawker -->
+<div class="watch-card" data-delay="300">
+<div class="watch-card-banner" data-video="Hawker.mp4" onclick="openVideoModal('Hawker.mp4')">
+<img src="Hawker.png" alt="AVI-8 Hawker Hunter AV-4100" loading="lazy">
+<div class="watch-card-play-overlay">
+<span class="play-icon">&#9654;</span>
+<span class="play-text">Play Film</span>
+</div>
+</div>
+<div class="watch-card-body">
+<div class="watch-card-badge">Aviation Inspired</div>
+<h3 class="watch-card-title">AVI-8 Hawker Hunter AV-4100</h3>
+<p class="watch-card-desc">Inspired by legendary fighter aircraft, delivering bold military styling with reliable chronograph performance.</p>
+<ul class="watch-card-specs">
+<li><span>&#8226;</span> Quartz Chronograph</li>
+<li><span>&#8226;</span> Aviation Design</li>
+<li><span>&#8226;</span> Stainless Steel</li>
+<li><span>&#8226;</span> Water Resistant</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="collection-cta">
+<h3>Experience the Art of Watchmaking</h3>
+<p>Every masterpiece in our collection represents decades of innovation, craftsmanship, and timeless elegance.</p>
+<a href="#" class="btn-primary" onclick="event.preventDefault();alert('Coming soon: Full collection browsing experience.')">View Complete Collection</a>
+</div>
+</section>
+
+<!-- Video Modal -->
+<div class="video-modal" id="videoModal" onclick="closeVideoModal(event)">
+<div class="video-modal-backdrop"></div>
+<div class="video-modal-content" onclick="event.stopPropagation()">
+<button class="video-modal-close" onclick="closeVideoModal()" aria-label="Close video">
+<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+</button>
+<video id="modalVideo" controls playsinline><source src="" type="video/mp4"></video>
+</div>
+</div>
+</div>
+
+<!-- PAGE 3: HERITAGE -->
+<div class="page" id="page-heritage">
+<section class="heritage-hero-new" id="heritage-hero">
+<div class="heritage-hero-left">
+<div class="heritage-hero-image-wrapper">
+<img src="craftsman.png" alt="Master Watchmaker at Work" loading="lazy">
+<div class="heritage-hero-image-overlay"></div>
+</div>
+</div>
+<div class="heritage-hero-right">
+<span class="heritage-hero-label">Our Heritage</span>
+<h1 class="heritage-hero-title">Where Precision<br><span class="highlight">Meets Devotion</span></h1>
+<p class="heritage-hero-subtitle">Every Timecraft timepiece is born from over 200 hours of meticulous handwork. Our master watchmakers combine centuries-old Swiss tradition with relentless innovation to create instruments that transcend mere timekeeping.</p>
+<div class="heritage-hero-stats">
+<div class="stat-item"><span class="stat-number">200+</span><span class="stat-label">Hours Per Piece</span></div>
+<div class="stat-item"><span class="stat-number">347</span><span class="stat-label">Components</span></div>
+<div class="stat-item"><span class="stat-number">18K</span><span class="stat-label">Rose Gold</span></div>
+</div>
+<a href="#craftsmanship" class="heritage-hero-cta" onclick="event.preventDefault();document.getElementById('craftsmanship').scrollIntoView({behavior:'smooth'})">
+Explore Our Craft
+<svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+</a>
+</div>
+</section>
+
+<section class="craftsmanship-section" id="craftsmanship">
+<div class="craftsmanship-header">
+<span class="section-label">The Philosophy</span>
+<h2>Why We Still Build<br><span class="highlight">By Hand</span></h2>
+<p>In an age of automation, we choose the slower path. Because perfection cannot be rushed, and a machine cannot feel the weight of legacy.</p>
+</div>
+<div class="craftsmanship-grid">
+<div class="craft-card" data-delay="0">
+<div class="craft-card-icon">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1"><circle cx="24" cy="24" r="20"/><path d="M24 14v10l7 7"/><circle cx="24" cy="24" r="3"/></svg>
+</div>
+<h3>Precision Timing</h3>
+<p>Each movement is regulated to within -2/+2 seconds per day. Our chronometers undergo 15 days of testing across 5 positions and 3 temperatures.</p>
+</div>
+<div class="craft-card" data-delay="150">
+<div class="craft-card-icon">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1"><path d="M8 40l8-16 8 8 8-12 8 20"/><path d="M8 40h32"/><circle cx="16" cy="16" r="4"/></svg>
+</div>
+<h3>Heritage Materials</h3>
+<p>We source only the finest 18K rose gold, Grade 5 titanium, and hand-selected alligator leather. Every material is traceable to its origin.</p>
+</div>
+<div class="craft-card" data-delay="300">
+<div class="craft-card-icon">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1"><circle cx="24" cy="24" r="20"/><path d="M24 8v4M24 36v4M8 24h4M36 24h4"/><circle cx="24" cy="24" r="8"/><path d="M20 20l4 4M20 24h4M24 20v4"/></svg>
+</div>
+<h3>Lifetime Service</h3>
+<p>Every Timecraft timepiece receives complimentary servicing for life. We maintain a complete archive of every watch ever produced since 1897.</p>
+</div>
+</div>
+</section>
+
+<section class="journey-section" id="journey">
+<div class="journey-header">
+<span class="section-label">The Journey</span>
+<h2>From Raw Material<br>to <span class="highlight">Masterpiece</span></h2>
+</div>
+<div class="journey-timeline">
+<div class="journey-step" data-step="1">
+<div class="journey-step-number">01</div>
+<div class="journey-step-content">
+<h3>Design & Engineering</h3>
+<p>Our design team sketches over 200 concepts before a single line is finalized. Every curve, every angle is calculated for both beauty and function.</p>
+</div>
+<div class="journey-step-visual">
+<div class="journey-step-image"><img src="journey-design.png" alt="Watch Design Blueprint" loading="lazy"></div>
+<div class="journey-step-below"><img src="journey-design.png" alt="Design Detail" loading="lazy"></div>
+</div>
+</div>
+<div class="journey-step" data-step="2">
+<div class="journey-step-number">02</div>
+<div class="journey-step-content">
+<h3>Component Fabrication</h3>
+<p>Each of the 347 components is machined to tolerances of 0.001mm. Bridges are hand-beveled, screws are mirror-polished, and gears are individually inspected.</p>
+</div>
+<div class="journey-step-visual">
+<div class="journey-step-image"><img src="journey-fabrication.png" alt="CNC Component Fabrication" loading="lazy"></div>
+<div class="journey-step-below"><img src="journey-fabrication.png" alt="Fabrication Detail" loading="lazy"></div>
+</div>
+</div>
+<div class="journey-step" data-step="3">
+<div class="journey-step-number">03</div>
+<div class="journey-step-content">
+<h3>Assembly & Regulation</h3>
+<p>A single master watchmaker assembles each movement from start to finish. The escapement is regulated by ear and eye, not by machine.</p>
+</div>
+<div class="journey-step-visual">
+<div class="journey-step-image"><img src="craftsman.png" alt="Master Watchmaker" loading="lazy"></div>
+<div class="journey-step-below"><img src="assembly.png" alt="Assembly Detail" loading="lazy"></div>
+</div>
+</div>
+<div class="journey-step" data-step="4">
+<div class="journey-step-number">04</div>
+<div class="journey-step-content">
+<h3>Testing & Certification</h3>
+<p>Each watch undergoes 21 days of rigorous testing: shock resistance, water resistance, magnetic resistance, and chronometric precision.</p>
+</div>
+<div class="journey-step-visual">
+<div class="journey-step-image"><img src="design.png" alt="Chronometer Certification" loading="lazy"></div>
+<div class="journey-step-below"><img src="testing.png" alt="Testing Detail" loading="lazy"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="master-section">
+<div class="master-content">
+<div class="master-quote-mark">"</div>
+<blockquote class="master-quote">A watch is not merely an instrument of time. It is a vessel of memory, a companion through life's most significant moments. We do not build watches. We build heirlooms.</blockquote>
+<div class="master-attribution">
+<span class="master-name">Henri Timecraft</span>
+<span class="master-title">Founder, 1897</span>
+</div>
+</div>
+<div class="master-visual">
+<div class="master-image-ring">
+<img src="craftsman.png" alt="Master Watchmaker" loading="lazy">
+</div>
+</div>
+</section>
+
+<section class="materials-section" id="materials">
+<div class="materials-header">
+<span class="section-label">Materials</span>
+<h2>Only the Finest<br><span class="highlight">Will Suffice</span></h2>
+</div>
+<div class="materials-showcase">
+<div class="material-item active" data-material="gold">
+<div class="material-visual"><div class="material-swatch gold-swatch"></div></div>
+<div class="material-info">
+<h3>18K Rose Gold</h3>
+<p>Our signature alloy contains 75% pure gold, blended with copper and silver to achieve that warm, enduring hue that defines the Timecraft identity.</p>
+<ul class="material-specs">
+<li><span>&#8226;</span> 75% Pure Gold</li>
+<li><span>&#8226;</span> Scratch Resistant</li>
+<li><span>&#8226;</span> Hypoallergenic</li>
+</ul>
+</div>
+</div>
+<div class="material-item" data-material="sapphire">
+<div class="material-visual"><div class="material-swatch sapphire-swatch"></div></div>
+<div class="material-info">
+<h3>Sapphire Crystal</h3>
+<p>Synthetic sapphire crystal with anti-reflective coating on both sides. Rated 9/10 on the Mohs hardness scale &mdash; virtually impervious to scratches.</p>
+<ul class="material-specs">
+<li><span>&#8226;</span> Mohs Hardness 9</li>
+<li><span>&#8226;</span> Anti-Reflective</li>
+<li><span>&#8226;</span> 2.5mm Thickness</li>
+</ul>
+</div>
+</div>
+<div class="material-item" data-material="leather">
+<div class="material-visual"><div class="material-swatch leather-swatch"></div></div>
+<div class="material-info">
+<h3>Alligator Leather</h3>
+<p>Hand-selected from certified farms in Louisiana. Each strap is cut from the belly scale pattern and hand-stitched with waxed linen thread.</p>
+<ul class="material-specs">
+<li><span>&#8226;</span> Louisiana Origin</li>
+<li><span>&#8226;</span> Hand-Stitched</li>
+<li><span>&#8226;</span> Natural Patina</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="material-tabs">
+<button class="material-tab active" data-target="gold" onclick="switchMaterial(this)">Rose Gold</button>
+<button class="material-tab" data-target="sapphire" onclick="switchMaterial(this)">Sapphire</button>
+<button class="material-tab" data-target="leather" onclick="switchMaterial(this)">Leather</button>
+</div>
+</section>
+
+<section class="heritage-cta-section">
+<div class="heritage-cta-content">
+<h3>Visit the Timecraft Atelier</h3>
+<p>Experience the art of watchmaking firsthand. Private tours available by appointment at our Geneva manufacture.</p>
+<a href="#" class="btn-primary" onclick="event.preventDefault();openTourModal()">Book Private Tour</a>
+</div>
+</section>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="footer-content">
+<div class="footer-brand"><div class="footer-logo-icon"></div><span>TIMECRAFT</span></div>
+<p class="footer-copyright">&copy; 2024 Timecraft Luxury Watches. All rights reserved.</p>
+<div class="footer-social">
+<a href="#" aria-label="Instagram" onclick="event.preventDefault()"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+<a href="#" aria-label="Twitter" onclick="event.preventDefault()"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+<a href="#" aria-label="Facebook" onclick="event.preventDefault()"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+<a href="#" aria-label="YouTube" onclick="event.preventDefault()"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a>
+</div>
+</div>
+</footer>
+
+<script>
+// ============================================
+// PAGE ROUTING
+// ============================================
+function goToPage(pageName){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+    const target=document.getElementById('page-'+pageName);
+    const navLink=document.getElementById('nav-'+pageName);
+    if(target)target.classList.add('active');
+    if(navLink)navLink.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+    const video=document.querySelector('.collection-video-bg video');
+    if(video){
+        if(pageName==='collection'){video.play();}
+        else{video.pause();}
+    }
+}
+
+function toggleMobileMenu(){
+    const links=document.querySelector('.nav-links');
+    if(links.style.display==='flex'){
+        links.style.display='';
+    }else{
+        links.style.display='flex';
+        links.style.flexDirection='column';
+        links.style.position='absolute';
+        links.style.top='70px';
+        links.style.left='0';
+        links.style.right='0';
+        links.style.background='rgba(0,0,0,0.95)';
+        links.style.padding='20px';
+        links.style.gap='20px';
+        links.style.zIndex='999';
+    }
+}
+
+// ============================================
+// NAVBAR SCROLL
+// ============================================
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+    if(window.scrollY>50){navbar.classList.add('scrolled');}
+    else{navbar.classList.remove('scrolled');}
+});
+
+// ============================================
+// INTERSECTION OBSERVER - Single instance for all
+// ============================================
+const observerOptions={root:null,rootMargin:'0px 0px -80px 0px',threshold:0.15};
+const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add('visible');
+            if(entry.target.classList.contains('timeline-step')){
+                const step=parseInt(entry.target.dataset.step);
+                activateTimelineSteps(step);
+            }
+        }
+    });
+},observerOptions);
+
+document.querySelectorAll('.service-card,.timeline-step,.before-after-container,.faq-item,.watch-card,.craft-card,.journey-step').forEach(el=>observer.observe(el));
+
+// ============================================
+// SERVICE CARD EXPAND
+// ============================================
+function toggleExpand(btn){
+    const expand=btn.nextElementSibling;
+    const wasOpen=expand.classList.contains('open');
+    document.querySelectorAll('.service-expand').forEach(e=>e.classList.remove('open'));
+    document.querySelectorAll('.service-link').forEach(l=>{
+        l.innerHTML='Learn More <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>';
+    });
+    if(!wasOpen){
+        expand.classList.add('open');
+        btn.innerHTML='Show Less <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>';
+    }
+}
+
+// ============================================
+// AUTH FORM
+// ============================================
+function handleAuthSubmit(e){
+    e.preventDefault();
+    const input=document.getElementById('serialInput');
+    const msg=document.getElementById('authMessage');
+    const val=input.value.trim();
+    msg.className='auth-message';
+    input.classList.remove('error','success');
+    if(!val){
+        input.classList.add('error');
+        msg.classList.add('error');
+        msg.textContent='Please enter a serial number.';
+        return;
+    }
+    if(!/^TC-[0-9]{4}-[A-Z0-9]{4}$/i.test(val)){
+        input.classList.add('error');
+        msg.classList.add('error');
+        msg.textContent='Invalid format. Use: TC-YYYY-XXXX';
+        return;
+    }
+    input.classList.add('success');
+    msg.classList.add('success');
+    msg.textContent='Authentic Timecraft timepiece verified. Certificate available.';
+}
+
+// ============================================
+// TIMELINE PROGRESS
+// ============================================
+function activateTimelineSteps(activeStep){
+    const steps=document.querySelectorAll('.timeline-step');
+    const track=document.getElementById('timelineTrack');
+    const total=steps.length-1;
+    const progress=(activeStep/total)*100;
+    if(track)track.style.setProperty('--progress',progress+'%');
+    steps.forEach((step,idx)=>{
+        const dot=step.querySelector('.step-dot');
+        if(idx<=activeStep && dot){dot.classList.add('active');}
+    });
+}
+
+// ============================================
+// BEFORE/AFTER SLIDER
+// ============================================
+function initSlider(sliderId,dividerId,beforeId){
+    const slider=document.getElementById(sliderId);
+    const divider=document.getElementById(dividerId);
+    const before=document.getElementById(beforeId);
+    if(!slider||!divider||!before)return;
+    let isDragging=false;
+    function updatePosition(clientX){
+        const rect=slider.getBoundingClientRect();
+        let x=clientX-rect.left;
+        x=Math.max(0,Math.min(x,rect.width));
+        const pct=(x/rect.width)*100;
+        divider.style.left=pct+'%';
+        before.style.clipPath='inset(0 '+(100-pct)+'% 0 0)';
+    }
+    function startDrag(e){isDragging=true;e.preventDefault();}
+    function stopDrag(){isDragging=false;}
+    function onMove(e){if(!isDragging)return;const clientX=e.touches?e.touches[0].clientX:e.clientX;updatePosition(clientX);}
+    divider.addEventListener('mousedown',startDrag);
+    divider.addEventListener('touchstart',startDrag,{passive:false});
+    window.addEventListener('mousemove',onMove);
+    window.addEventListener('touchmove',onMove,{passive:false});
+    window.addEventListener('mouseup',stopDrag);
+    window.addEventListener('touchend',stopDrag);
+    slider.addEventListener('click',(e)=>{if(e.target===slider||e.target.classList.contains('img-layer'))updatePosition(e.clientX);});
+}
+initSlider('slider1','divider1','before1');
+initSlider('slider2','divider2','before2');
+
+// ============================================
+// TRADE-IN CALCULATOR
+// ============================================
+const baseValues={heritage:15000,chronograph:12000,aviation:9500,diver:8500,dress:11000};
+const yearMultipliers={'2024':1.0,'2023':0.95,'2022':0.9,'2021':0.85,'2020':0.8,'2019':0.75,'2018':0.7,'2017':0.65,'2015':0.6,'2010':0.5,'2005':0.45,'2000':0.4,'1990':0.55};
+const conditionMultipliers={mint:1.0,excellent:0.9,good:0.75,fair:0.55,poor:0.35};
+
+function calculateTradeIn(){
+    const model=document.getElementById('modelSelect').value;
+    const year=document.getElementById('yearSelect').value;
+    const condition=document.getElementById('conditionSelect').value;
+    const result=document.getElementById('tradeinResult');
+    const valueEl=document.getElementById('resultValue');
+    if(!model||!year||!condition){
+        valueEl.textContent='Please select all fields';
+        valueEl.style.color='var(--gray)';
+        result.classList.add('show');
+        return;
+    }
+    const base=baseValues[model]||10000;
+    const ym=yearMultipliers[year]||0.5;
+    const cm=conditionMultipliers[condition]||0.5;
+    const value=Math.round(base*ym*cm);
+    valueEl.textContent='$'+value.toLocaleString();
+    valueEl.style.color='var(--rose-gold)';
+    result.classList.add('show');
+}
+
+// ============================================
+// FAQ ACCORDION
+// ============================================
+function toggleFaq(btn){
+    const item=btn.parentElement;
+    const wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!wasOpen)item.classList.add('open');
+}
+
+// ============================================
+// COLLECTION SHOWCASE - VIDEO MODAL
+// ============================================
+function openVideoModal(videoSrc){
+    const modal=document.getElementById('videoModal');
+    const video=document.getElementById('modalVideo');
+    if(!modal||!video)return;
+    document.querySelectorAll('video').forEach(v=>{if(v!==video)v.pause();});
+    video.src=videoSrc;
+    video.load();
+    video.play().catch(()=>{});
+    modal.classList.add('active');
+    document.body.style.overflow='hidden';
+}
+
+function closeVideoModal(event){
+    if(event&&event.target&&!event.target.closest('.video-modal-backdrop')&&!event.target.closest('.video-modal-close')&&event.target!==document.getElementById('videoModal')){
+        return;
+    }
+    const modal=document.getElementById('videoModal');
+    const video=document.getElementById('modalVideo');
+    if(!modal)return;
+    modal.classList.remove('active');
+    document.body.style.overflow='';
+    if(video){video.pause();video.currentTime=0;video.src='';}
+}
+
+document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+        const modal=document.getElementById('videoModal');
+        if(modal&&modal.classList.contains('active')){closeVideoModal();}
+    }
+});
+
+// ============================================
+// COLLECTION SHOWCASE - STAGGERED SCROLL ANIMATION
+// ============================================
+(function initCollectionObserver(){
+    const cards=document.querySelectorAll('.watch-card');
+    if(cards.length===0)return;
+    const cardObserver=new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+            if(entry.isIntersecting){
+                const delay=parseInt(entry.target.dataset.delay)||0;
+                setTimeout(()=>{entry.target.classList.add('visible');},delay);
+                cardObserver.unobserve(entry.target);
+            }
+        });
+    },{root:null,rootMargin:'0px 0px -60px 0px',threshold:0.1});
+    cards.forEach(card=>cardObserver.observe(card));
+})();
+
+// ============================================
+// HERITAGE PAGE - INTERACTIVE FEATURES
+// ============================================
+function switchMaterial(btn){
+    const target=btn.dataset.target;
+    const container=btn.closest('.materials-section');
+    container.querySelectorAll('.material-tab').forEach(tab=>tab.classList.remove('active'));
+    btn.classList.add('active');
+    container.querySelectorAll('.material-item').forEach(item=>item.classList.remove('active'));
+    container.querySelector('.material-item[data-material="'+target+'"]').classList.add('active');
+}
+
+// Heritage Page Scroll Animations
+(function initHeritageObserver(){
+    const heritageObserver=new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+            if(entry.isIntersecting){
+                const el=entry.target;
+                if(el.classList.contains('craft-card')){
+                    const delay=parseInt(el.dataset.delay)||0;
+                    setTimeout(()=>{el.classList.add('visible');},delay);
+                }else if(el.classList.contains('journey-step')){
+                    el.classList.add('visible');
+                }else{
+                    el.classList.add('visible');
+                }
+                heritageObserver.unobserve(el);
+            }
+        });
+    },{root:null,rootMargin:'0px 0px -60px 0px',threshold:0.1});
+    document.querySelectorAll('.craft-card,.journey-step').forEach(el=>heritageObserver.observe(el));
+})();
+
+// Initialize
+window.addEventListener('DOMContentLoaded',()=>{goToPage('home');});
+
+// ============================================
+// TOUR BOOKING MODAL
+// ============================================
+const indianCities={
+    'maharashtra':['Mumbai','Pune','Nagpur','Nashik','Aurangabad'],
+    'delhi':['New Delhi','South Delhi','East Delhi','Dwarka','Chanakyapuri'],
+    'karnataka':['Bangalore','Mysore','Hubli','Mangalore','Belgaum'],
+    'tamil-nadu':['Chennai','Coimbatore','Madurai','Salem','Trichy'],
+    'telangana':['Hyderabad','Secunderabad','Warangal','Nizamabad','Karimnagar'],
+    'gujarat':['Ahmedabad','Surat','Vadodara','Rajkot','Gandhinagar'],
+    'rajasthan':['Jaipur','Jodhpur','Udaipur','Kota','Ajmer'],
+    'west-bengal':['Kolkata','Howrah','Durgapur','Siliguri','Asansol'],
+    'punjab':['Ludhiana','Amritsar','Jalandhar','Patiala','Bathinda'],
+    'kerala':['Kochi','Thiruvananthapuram','Kozhikode','Thrissur','Kannur'],
+    'goa':['Panaji','Margao','Vasco da Gama','Mapusa','Ponda'],
+    'haryana':['Gurgaon','Faridabad','Ambala','Panipat','Karnal'],
+    'uttar-pradesh':['Lucknow','Kanpur','Agra','Varanasi','Noida'],
+    'madhya-pradesh':['Indore','Bhopal','Jabalpur','Gwalior','Ujjain'],
+    'other':['Other']
+};
+
+function updateCities(){
+    const stateSelect=document.getElementById('tourState');
+    const citySelect=document.getElementById('tourCity');
+    const state=stateSelect.value;
+    citySelect.innerHTML='<option value="">Select City</option>';
+    if(state&&indianCities[state]){
+        indianCities[state].forEach(city=>{
+            const opt=document.createElement('option');
+            opt.value=city.toLowerCase().replace(/\s+/g,'-');
+            opt.textContent=city;
+            citySelect.appendChild(opt);
+        });
+    }
+}
+
+function openTourModal(){
+    const modal=document.getElementById('tourModal');
+    if(!modal)return;
+    modal.classList.add('active');
+    document.body.style.overflow='hidden';
+    const dateInput=document.getElementById('tourDate');
+    if(dateInput){
+        const today=new Date().toISOString().split('T')[0];
+        dateInput.min=today;
+    }
+}
+function closeTourModal(event){
+    if(event&&event.target&&!event.target.closest('.tour-modal-backdrop')&&!event.target.closest('.tour-modal-close')&&event.target!==document.getElementById('tourModal')){
+        return;
+    }
+    const modal=document.getElementById('tourModal');
+    if(!modal)return;
+    modal.classList.remove('active');
+    document.body.style.overflow='';
+}
+function handleTourSubmit(e){
+    e.preventDefault();
+    const btn=document.getElementById('tourSubmitBtn');
+    const msg=document.getElementById('tourMessage');
+    const firstName=document.getElementById('tourFirstName').value.trim();
+    const lastName=document.getElementById('tourLastName').value.trim();
+    const email=document.getElementById('tourEmail').value.trim();
+    const countryCode=document.getElementById('tourCountryCode').value;
+    const phone=document.getElementById('tourPhone').value.trim();
+    const state=document.getElementById('tourState').value;
+    const city=document.getElementById('tourCity').value;
+    const date=document.getElementById('tourDate').value;
+    const guests=document.getElementById('tourGuests').value;
+    const interest=document.getElementById('tourInterest').value;
+
+    msg.className='tour-message';
+    msg.textContent='';
+
+    if(!firstName||!lastName||!email||!phone||!state||!city||!date||!guests||!interest){
+        msg.classList.add('error');
+        msg.textContent='Please fill in all required fields.';
+        return;
+    }
+
+    const emailRegex=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!emailRegex.test(email)){
+        msg.classList.add('error');
+        msg.textContent='Please enter a valid email address.';
+        return;
+    }
+
+    const phoneRegex=/^[0-9]{10}$/;
+    if(!phoneRegex.test(phone.replace(/\s/g,''))){
+        msg.classList.add('error');
+        msg.textContent='Please enter a valid 10-digit Indian mobile number.';
+        return;
+    }
+
+    btn.disabled=true;
+    btn.textContent='Processing...';
+
+    setTimeout(()=>{
+        btn.disabled=false;
+        btn.textContent='Request Booking';
+        msg.classList.add('success');
+        msg.textContent='Thank you, '+firstName+'. Your tour request for '+date+' has been received. Our concierge team will contact you at '+countryCode+' '+phone+' within 24 hours to confirm your appointment.';
+        document.getElementById('tourForm').reset();
+        document.getElementById('tourCity').innerHTML='<option value="">Select City</option>';
+    },1500);
+}
+document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+        const modal=document.getElementById('tourModal');
+        if(modal&&modal.classList.contains('active')){closeTourModal();}
+    }
+});
+
+</script>
+<!-- TOUR BOOKING MODAL -->
+<div class="tour-modal" id="tourModal" onclick="closeTourModal(event)">
+<div class="tour-modal-backdrop"></div>
+<div class="tour-modal-content" onclick="event.stopPropagation()">
+<button class="tour-modal-close" onclick="closeTourModal()" aria-label="Close">
+<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+</button>
+<div class="tour-modal-header">
+<span class="section-label">Private Experience</span>
+<h3>Book Your Atelier Tour</h3>
+<p>Experience the art of watchmaking firsthand at our Geneva manufacture.</p>
+</div>
+<form class="tour-form" id="tourForm" onsubmit="handleTourSubmit(event)">
+<div class="tour-form-row">
+<div class="tour-field">
+<label for="tourFirstName">First Name</label>
+<input type="text" id="tourFirstName" placeholder="Arjun" required>
+</div>
+<div class="tour-field">
+<label for="tourLastName">Last Name</label>
+<input type="text" id="tourLastName" placeholder="Sharma" required>
+</div>
+</div>
+<div class="tour-field">
+<label for="tourEmail">Email Address</label>
+<input type="email" id="tourEmail" placeholder="arjun.sharma@email.com" required>
+</div>
+<div class="tour-field">
+<label for="tourPhone">Phone Number</label>
+<div class="tour-phone-row">
+<select id="tourCountryCode" class="tour-country-code" required>
+<option value="+91" selected>+91 🇮🇳 India</option>
+<option value="+1">+1 🇺🇸 USA</option>
+<option value="+44">+44 🇬🇧 UK</option>
+<option value="+41">+41 🇨🇭 Switzerland</option>
+<option value="+971">+971 🇦🇪 UAE</option>
+<option value="+65">+65 🇸🇬 Singapore</option>
+<option value="+61">+61 🇦🇺 Australia</option>
+<option value="+81">+81 🇯🇵 Japan</option>
+</select>
+<input type="tel" id="tourPhone" placeholder="98765 43210" required maxlength="10">
+</div>
+</div>
+<div class="tour-form-row">
+<div class="tour-field">
+<label for="tourState">State</label>
+<select id="tourState" required onchange="updateCities()">
+<option value="">Select State</option>
+<option value="maharashtra">Maharashtra</option>
+<option value="delhi">Delhi</option>
+<option value="karnataka">Karnataka</option>
+<option value="tamil-nadu">Tamil Nadu</option>
+<option value="telangana">Telangana</option>
+<option value="gujarat">Gujarat</option>
+<option value="rajasthan">Rajasthan</option>
+<option value="west-bengal">West Bengal</option>
+<option value="punjab">Punjab</option>
+<option value="kerala">Kerala</option>
+<option value="goa">Goa</option>
+<option value="haryana">Haryana</option>
+<option value="uttar-pradesh">Uttar Pradesh</option>
+<option value="madhya-pradesh">Madhya Pradesh</option>
+<option value="other">Other</option>
+</select>
+</div>
+<div class="tour-field">
+<label for="tourCity">City</label>
+<select id="tourCity" required>
+<option value="">Select City</option>
+</select>
+</div>
+</div>
+<div class="tour-form-row">
+<div class="tour-field">
+<label for="tourDate">Preferred Date</label>
+<input type="date" id="tourDate" required>
+</div>
+<div class="tour-field">
+<label for="tourGuests">Number of Guests</label>
+<select id="tourGuests" required>
+<option value="">Select</option>
+<option value="1">1 Guest</option>
+<option value="2">2 Guests</option>
+<option value="3">3 Guests</option>
+<option value="4">4 Guests</option>
+<option value="5">5 Guests</option>
+<option value="6+">6+ Guests</option>
+</select>
+</div>
+</div>
+<div class="tour-field">
+<label for="tourInterest">Primary Interest</label>
+<select id="tourInterest" required>
+<option value="">Select</option>
+<option value="movement">Movement Assembly</option>
+<option value="design">Design &amp; Engineering</option>
+<option value="history">Brand History</option>
+<option value="materials">Materials &amp; Craftsmanship</option>
+<option value="general">General Overview</option>
+</select>
+</div>
+<div class="tour-field">
+<label for="tourMessage">Special Requests</label>
+<textarea id="tourMessage" placeholder="Dietary restrictions, accessibility needs, or specific questions..."></textarea>
+</div>
+<button type="submit" class="tour-submit-btn" id="tourSubmitBtn">Request Booking</button>
+<div class="tour-message" id="tourMessage"></div>
+</form>
+</div>
+</div>
+>
+</body>
